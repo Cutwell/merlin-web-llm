@@ -1,0 +1,132 @@
+@keyframes tile-flip {
+  0% {
+    transform: scaleX(1);
+    filter: brightness(0.4);
+  }
+  50% {
+    transform: scaleX(0);
+    filter: brightness(0.4);
+  }
+  51% {
+    filter: brightness(1);
+  }
+  100% {
+    transform: scaleX(1);
+    filter: brightness(1);
+  }
+}
+
+.tile-flipping {
+  animation: tile-flip 0.4s ease-in-out;
+}
+
+@keyframes guard-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.guard-rotating {
+  animation: guard-rotate 15s steps(8) infinite;
+  transform-origin: center;
+}
+
+@keyframes scale-in {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-scale-in {
+  animation: scale-in 0.3s ease-out;
+}
+
+/* Markdown content styling - ensure consistent rendering */
+.markdown-content {
+  /* Remove default margins from paragraphs */
+  & p {
+    margin: 0;
+    display: inline;
+  }
+
+  /* Add spacing between paragraphs if there are multiple */
+  & p + p {
+    display: block;
+    margin-top: 0.5em;
+  }
+
+  /* Preserve line breaks */
+  & br {
+    display: block;
+    content: "";
+    margin-top: 0.5em;
+  }
+
+  /* Lists should have proper spacing */
+  & ul, & ol {
+    margin: 0.5em 0;
+    padding-left: 1.5em;
+  }
+
+  & li {
+    margin: 0.25em 0;
+  }
+
+  /* Code blocks */
+  & pre {
+    margin: 0.5em 0;
+    padding: 0.5em;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    overflow-x: auto;
+  }
+
+  & code {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+    font-family: 'Courier New', monospace;
+  }
+
+  /* Inline code shouldn't have background in pre */
+  & pre code {
+    background: none;
+    padding: 0;
+  }
+
+  /* Headings */
+  & h1, & h2, & h3, & h4, & h5, & h6 {
+    margin: 0.5em 0 0.25em 0;
+    font-weight: bold;
+  }
+
+  /* Blockquotes */
+  & blockquote {
+    margin: 0.5em 0;
+    padding-left: 1em;
+    border-left: 3px solid rgba(255, 255, 255, 0.3);
+    font-style: italic;
+  }
+}
+
+/* Inline variant for streaming messages */
+.markdown-content.inline {
+  display: inline;
+
+  & p {
+    display: inline;
+  }
+
+  & p + p::before {
+    content: "\A\A";
+    white-space: pre;
+  }
+}

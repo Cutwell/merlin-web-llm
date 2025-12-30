@@ -1,0 +1,32 @@
+{
+  "name": "merlin",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/generateRecipeIndex.js",
+    "dev": "vite",
+    "prebuild": "node scripts/generateRecipeIndex.js",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@babylonjs/loaders": "^8.42.0",
+    "@mlc-ai/web-llm": "^0.2.80",
+    "@tailwindcss/vite": "^4.1.17",
+    "babylonjs": "^8.42.0",
+    "babylonjs-loaders": "^8.42.0",
+    "preact": "^10.27.2",
+    "preact-router": "^4.1.2",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "tailwindcss": "^4.1.17"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.2",
+    "vite": "npm:rolldown-vite@7.1.14"
+  },
+  "overrides": {
+    "vite": "npm:rolldown-vite@7.1.14"
+  }
+}
